@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/login-page';
 
 test.beforeEach(async ({ page }) => {
-await page.goto('https://www.saucedemo.com');
-await page.fill('#user-name', 'standard_user');
-await page.fill('#password', 'secret_sauce');
-await page.click('#login-button');
+const loginPage = new LoginPage(page);
+await loginPage.goto();
+await loginPage.login('standard_user', 'secret_sauce');
 });
 
 test('Add cart icon visibility test', async ({ page }) => {
@@ -26,4 +26,4 @@ test('Remove product from cart', async ({ page }) => {
   await page.locator('[data-test="remove-sauce-labs-backpack"]').click();
   await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(0);
   await expect(page.locator('[data-test="shopping-cart-badge"]')).not.toBeVisible;
-  });
+});
