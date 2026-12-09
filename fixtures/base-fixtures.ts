@@ -2,25 +2,28 @@ import { test as base } from '@playwright/test';
 import { LoginPage } from '../pages/login-page';
 import { InventoryPage } from '../pages/inventory-page';
 import { CartPage } from '../pages/cart-page';
+import { users } from '../test-data/users';
 
 type Fixtures = {
-inventoryPage: InventoryPage;
-cartPage: CartPage;
-loginPage: LoginPage;
+    inventoryPage: InventoryPage;
+    cartPage: CartPage;
+    loginPage: LoginPage;
+    userCredentials: { username: string, password: string };
 };
 
 export const test = base.extend<Fixtures>({
-inventoryPage: async ({ page }, use) => {
-const loginPage = new LoginPage(page);
-await loginPage.goto();
-await loginPage.login('standard_user', 'secret_sauce');
-await use(new InventoryPage(page));
-},
-cartPage: async ({ page }, use) => {
-await use(new CartPage(page));
-},
-loginPage: async ({ page }, use) => {
-await use(new LoginPage(page));
-},
+    userCredentials: [users.standardUser, { option: true }],
+    inventoryPage: async ({ page, userCredentials }, use) => {
+        const loginPage = new LoginPage(page);
+        await loginPage.goto();
+        await loginPage.login(userCredentials.username, userCredentials.password);
+        await use(new InventoryPage(page));
+    },
+    cartPage: async ({ page }, use) => {
+        await use(new CartPage(page));
+    },
+    loginPage: async ({ page }, use) => {
+        await use(new LoginPage(page));
+    },
 });
 export { expect } from '@playwright/test';
