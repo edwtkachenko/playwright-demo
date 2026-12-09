@@ -1,24 +1,10 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/login-page';
-import { InventoryPage } from '../pages/inventory-page';
-import { CartPage } from '../pages/cart-page';
+import { test, expect } from '../fixtures/base-fixtures';
 
-let inventoryPage: InventoryPage;
-let cartPage: CartPage;
-
-test.beforeEach(async ({ page }) => {
-  const loginPage = new LoginPage(page);
-  await loginPage.goto();
-  await loginPage.login('standard_user', 'secret_sauce');
-  inventoryPage = new InventoryPage(page);
-  cartPage = new CartPage(page);
-});
-
-test('Add cart icon visibility test', async ({ page }) => {
+test('Add cart icon visibility test', async ({ page, inventoryPage }) => {
   await expect(page.locator('[data-test="shopping-cart-link"]')).toBeVisible();
 });
 
-test('Add product to cart', async ({ page }) => {
+test('Add product to cart', async ({ page, inventoryPage, cartPage }) => {
   await inventoryPage.addBackpackToCart();
   await expect(inventoryPage.cartLink).toHaveText('1');
   await inventoryPage.openCart();
@@ -27,7 +13,7 @@ test('Add product to cart', async ({ page }) => {
   await expect(cartPage.itemName).toHaveText('Sauce Labs Backpack');
 });
 
-test('Remove product from cart', async ({ page }) => {
+test('Remove product from cart', async ({ page, inventoryPage, cartPage }) => {
   await inventoryPage.addBackpackToCart();
   await inventoryPage.openCart();
   await cartPage.removeBackpackFromCart();

@@ -1,25 +1,19 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/base-fixtures';
 
-test('Login works', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com');
-  await page.fill('#user-name', 'standard_user');
-  await page.fill('#password', 'secret_sauce');
-  await page.click('#login-button');
+test('Login works', async ({ page, loginPage }) => {
+    await loginPage.goto();
+    await loginPage.login('standard_user', 'secret_sauce');
   await expect(page).toHaveURL(/inventory/);
 });
 
-test('Locked out user cannot login', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com');
-  await page.fill('#user-name', 'locked_out_user');
-  await page.fill('#password', 'secret_sauce');
-  await page.click('#login-button');
+test('Locked out user cannot login', async ({ page, loginPage }) => {
+    await loginPage.goto();
+    await loginPage.login('locked_out_user', 'secret_sauce');
   await expect(page.locator('[data-test="error"]')).toContainText('Sorry, this user has been locked out');
 });
 
-test('Incorrect password', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com');
-  await page.fill('#user-name', 'standard_user');
-  await page.fill('#password', 'invalid_password');
-  await page.click('#login-button');
+test('Incorrect password', async ({ page, loginPage }) => {
+    await loginPage.goto();
+    await loginPage.login('standard_user', 'secret_sauce_1');
   await expect(page.locator('[data-test="error"]')).toContainText('Username and password do not match any user in this service');
 });
