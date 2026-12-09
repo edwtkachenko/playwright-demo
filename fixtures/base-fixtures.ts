@@ -12,11 +12,8 @@ type Fixtures = {
 };
 
 export const test = base.extend<Fixtures>({
-    userCredentials: [users.standardUser, { option: true }],
-    inventoryPage: async ({ page, userCredentials }, use) => {
-        const loginPage = new LoginPage(page);
-        await loginPage.goto();
-        await loginPage.login(userCredentials.username, userCredentials.password);
+    inventoryPage: async ({ page }, use) => {
+        await page.goto('/inventory.html');
         await use(new InventoryPage(page));
     },
     cartPage: async ({ page }, use) => {

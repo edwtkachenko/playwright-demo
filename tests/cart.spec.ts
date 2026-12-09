@@ -1,6 +1,5 @@
 import { test, expect } from '../fixtures/base-fixtures';
 import { users } from '../test-data/users';
-test.use({ userCredentials: users.problemUser });
 
 test('Add cart icon visibility test', async ({ page, inventoryPage }) => {
   await expect(page.locator('[data-test="shopping-cart-link"]')).toBeVisible();
